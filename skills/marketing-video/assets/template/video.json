@@ -1,0 +1,13 @@
+{
+  "name": "my-video",
+  "duration": 20,
+  "fps": 60,
+  "shareLimitMB": 10,
+  "music": { "style": "pop", "bpm": 120, "seed": 7, "intro": 3 },
+  "cues": [
+    [0.1, "pop", 0.3], [0.8, "pop", 0.3],
+    [2.75, "whoosh", 0.25], [4.3, "pop", 0.3],
+    [7.75, "whoosh", 0.25], [9.3, "pop", 0.3],
+    [12.6, "whoosh", 0.3], [13.1, "impact", 0.35], [14.2, "chime", 0.3]
+  ]
+}
