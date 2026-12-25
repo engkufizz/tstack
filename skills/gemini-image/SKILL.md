@@ -56,9 +56,9 @@ Gemini does not export transparent layers. Ask for each layer on green and key i
 1. **Main subject:** "Edit this image: keep ONLY <subject>, exactly the same pose, colours and style. Remove everything else. Perfectly flat solid pure green background (#00FF00), no shadows. Full figure inside the frame with margin. Square 1:1."
 2. **Props:** "Edit this image: separate the objects so each one stands alone, laid out in a neat 2x3 grid (2 rows, 3 columns) with lots of empty space between them, nothing touching: <list>. Keep exactly the same style and colours. Replace the background with perfectly flat solid pure green (#00FF00), no shadows. Square 1:1." Use 3x3 for up to 9 objects.
 3. **Background:** "Background scene only, NO people and NO objects in the middle..." (no green).
-4. Cut them out with the script beside this file (needs Pillow, numpy, scipy):
+4. Cut them out with `cut_sprites.py`, which sits beside this file. `SKILL` is this skill's folder. It needs Pillow, numpy and scipy:
 
-   `python "C:/Users/Administrator/.claude/skills/gemini-image/cut_sprites.py" sheet.jpeg out_dir --names trophy,coins,joystick`
+   `python "SKILL/cut_sprites.py" sheet.jpeg out_dir --names trophy,coins,joystick`
 
    Names go in reading order. Use `--single` for one subject. If it reports the wrong count, change `--grow`: lower when objects merge, higher when one object splits.
 5. Look at the results with Read. Green objects will be damaged; use magenta or another backdrop and a different key for those.
