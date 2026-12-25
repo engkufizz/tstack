@@ -32,7 +32,7 @@ Each prompt file only says "read burn-bugs' SKILL.md and run phase N". The rules
 ## 1. Look
 
 1. Find the OS, the repository root, the default branch (`main` or `master`) and the slug. The slug is the folder name with only letters, digits and dashes, unless the user gave one.
-2. Check the claude CLI with `claude --version`. On Windows, npm installs it as `claude.cmd` in `%APPDATA%\npm`; the native installer puts `claude.exe` in `%USERPROFILE%\.local\bin`. If it is missing, stop and say so. Do not start a login.
+2. Check the claude CLI with `claude --version`. On Windows, npm installs it as `claude.cmd` in `%APPDATA%\npm`; the native installer puts `claude.exe` in `%USERPROFILE%\.local\bin`. If it is missing, stop and say so. It must also be signed in: the desktop app's sign-in does not carry over to the CLI. Run `claude -p "Reply with OK"`; if it prints "Not logged in", stop and ask the user to run `claude` in a terminal and sign in with `/login` once. Do not start a login yourself.
 3. Find the test command, any `verify-*` scripts or skills, the project rules (`CLAUDE.md`, `AGENTS.md`, `.kiro/steering/*`) and three lanes that do not overlap, as `burn-bugs` describes.
 4. Check the pieces. If `burn-bugs` is missing, stop. If `~/.claude/agents/bug-verifier.md` is missing, say that `burn-bugs` will fall back to a general agent, and offer to copy `burn-bugs/agents/bug-verifier.md` there. Check pstack the way `burn-bugs` does. If it is missing, carry on, and recommend installing it from <https://github.com/michael-denyer/pstack-claude> in the preview and in the report.
 5. Run `git status --short`. Scheduled runs refuse to start on uncommitted work, so tell the user if the tree is not clean.
