@@ -9,11 +9,14 @@ spare quota fixing bugs while I sleep. More are coming.
 
 | Skill | Say | What it does |
 |---|---|---|
-| `gemini-image` | "buat gambar", "Gemini", "Nano Banana" | Generates or edits images with your own Gemini in Chrome, downloads them into the project, and cuts transparent sprites and animation layers from green-screen renders. |
-| `marketing-video` | "buat video marketing", "promo", "reel" | Makes a finished 1080x1920 promo MP4 with original music and sound effects from the business's real screens, photos and facts. Animated in HTML, rendered with Chrome and ffmpeg. |
-| `threads-post` | "post dekat threads", "buat posting" | Writes, prepares and publishes Threads posts: captions, carousels, app recordings, first comments, replies and leads. Shows you the draft and posts only after your yes. |
-| `burn-bugs` | `/burn-bugs`, `/burn-bugs deep`, `/burn-bugs loop` | Finds up to six real bugs, fixes them in two waves of three parallel workers with a regression test each, checks every fix with an adversarial verifier, and merges the ones that pass. Commits stay local; it never pushes. |
-| `setup-overnight-swarm` | `/setup-overnight-swarm`, `dry-run`, `remove` | Schedules `burn-bugs` to run unattended every night in the current repository: five daily tasks in Windows Task Scheduler or `crontab`, one phase each. |
+| [`gemini-image`](skills/gemini-image/README.md) | "buat gambar", "Gemini", "Nano Banana" | Generates or edits images with your own Gemini in Chrome, downloads them into the project, and cuts transparent sprites and animation layers from green-screen renders. |
+| [`marketing-video`](skills/marketing-video/README.md) | "buat video marketing", "promo", "reel" | Makes a finished 1080x1920 promo MP4 with original music and sound effects from the business's real screens, photos and facts. Animated in HTML, rendered with Chrome and ffmpeg. |
+| [`threads-post`](skills/threads-post/README.md) | "post dekat threads", "buat posting" | Writes, prepares and publishes Threads posts: captions, carousels, app recordings, first comments, replies and leads. Shows you the draft and posts only after your yes. |
+| [`burn-bugs`](skills/burn-bugs/README.md) | `/burn-bugs`, `/burn-bugs deep`, `/burn-bugs loop` | Finds up to six real bugs, fixes them in two waves of three parallel workers with a regression test each, checks every fix with an adversarial verifier, and merges the ones that pass. Commits stay local; it never pushes. |
+| [`setup-overnight-swarm`](skills/setup-overnight-swarm/README.md) | `/setup-overnight-swarm`, `dry-run`, `remove` | Schedules `burn-bugs` to run unattended every night in the current repository: five daily tasks in Windows Task Scheduler or `crontab`, one phase each. |
+
+Click a skill's name for its own guide: what you need, example requests, what
+happens and what you get.
 
 `burn-bugs` and `setup-overnight-swarm` run only when you type them; Claude
 never starts them by itself.
