@@ -11,6 +11,7 @@ spare quota fixing bugs while I sleep. More are coming.
 |---|---|---|
 | [`gemini-image`](skills/gemini-image/README.md) | "buat gambar", "Gemini", "Nano Banana" | Generates or edits images with your own Gemini in Chrome, downloads them into the project, and cuts transparent sprites and animation layers from green-screen renders. |
 | [`marketing-video`](skills/marketing-video/README.md) | "buat video marketing", "promo", "reel" | Makes a finished 1080x1920 promo MP4 with original music and sound effects from the business's real screens, photos and facts. Animated in HTML, rendered with Chrome and ffmpeg. |
+| [`video-malay-audio`](skills/video-malay-audio/README.md) | "video dengan suara", "voice over", "suara bahasa Melayu" | Makes a promo video with a spoken Malay narrator and character dialogue, or adds a Malay voice to an existing video, with free offline Tiny-TTS voices. Every line is checked by a speech recogniser. |
 | [`threads-post`](skills/threads-post/README.md) | "post dekat threads", "buat posting" | Writes, prepares and publishes Threads posts: captions, carousels, app recordings, first comments, replies and leads. Shows you the draft and posts only after your yes. |
 | [`kling-20s-video`](skills/kling-20s-video/README.md) | "video Kling 20 saat", "pendek", "Pixar" | Writes a four-scene story and makes a 20-second 3D animated advert with Kling 4.5 in your own signed-in Kling account, then downloads and checks it. |
 | [`kling-60s-video`](skills/kling-60s-video/README.md) | "boleh buatkan", "lagi yang lain", "episod seterusnya" | Invents an original story and makes a finished 60-second 3D animated short film: two Kling clips joined with a brand end card, every frame and line of speech checked, small faults repaired. |
@@ -26,6 +27,7 @@ never starts them by itself.
 Some skills use others. Install the ones they need too:
 
 - `marketing-video` uses `gemini-image` for illustrations, when it is installed.
+- `video-malay-audio` uses `marketing-video` for the picture, music and render, so the two folders must sit side by side.
 - `threads-post` uses `marketing-video`: its scripts load `marketing-video/scripts`, so the two folders must sit side by side.
 - `kling-20s-video` and `kling-60s-video` share one log, `marketing/kling-prompts.md` in your project, so neither repeats a story and both follow the rules you saved there.
 - `setup-overnight-swarm` runs `burn-bugs`, so the two folders must sit side by side.
@@ -63,6 +65,9 @@ For `burn-bugs`, install pstack too. In Claude Code:
 - [Node.js](https://nodejs.org) and Chrome or Edge, for the video and media
   scripts. Set `CHROME` if the browser is not found.
 - [ffmpeg](https://ffmpeg.org). Set `FFMPEG` if it is not on your `PATH`.
+- For `video-malay-audio`: [Tiny-TTS](https://huggingface.co/Scicom-intl/Tiny-TTS)
+  and the `faster-whisper` model `small`, installed as
+  [its setup guide](skills/video-malay-audio/references/setup.md) describes.
 - For the Kling skills: a [Kling](https://kling.ai) account with credits, signed in
   in Chrome, and `pip install imageio-ffmpeg opencv-python numpy faster-whisper`.
 - Python 3 with `numpy` and `scipy` (music), plus `Pillow` (sprites):

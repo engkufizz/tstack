@@ -1,0 +1,109 @@
+<!doctype html><html lang="ms"><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=block">
+<style>*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#0b1020;font-family:"Plus Jakarta Sans",sans-serif;color:#fff}
+#v{position:absolute;inset:0;width:1080px;height:1920px}.a{position:absolute}
+.c{position:absolute;left:0;right:0;margin:auto;width:max-content;text-align:center;font-weight:800;letter-spacing:-.03em;line-height:1.2;white-space:nowrap}
+#sub{top:1500px;font-size:60px;font-weight:700}#sub b{display:block;font-size:38px;font-weight:800;letter-spacing:.04em;margin-bottom:10px}</style>
+<body><svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg><div class="c" id="sub"></div><div id="ttl"></div><div id="end"></div>
+<script src="kit.js"></script><script src="lines.js"></script><script src="art.js"></script><script>
+const V=document.getElementById('v'),sub=document.getElementById('sub');
+const ttl=document.getElementById('ttl'),end=document.getElementById('end');
+const T1=$('<div class="c" style="top:190px;font-size:112px;text-shadow:0 6px 24px rgba(20,40,70,.45)">Lampu Terakhir</div>',ttl);
+const n0=$('<img class="a" src="icon-512.png" style="left:410px;top:420px;width:260px;border-radius:62px">',end),n1=$('<div class="c" style="top:740px;font-size:122px">SmartBrain SMK</div>',end),n2=$('<div class="c" style="top:980px;font-size:66px;font-weight:600;line-height:1.35">Belajar menghargai,</div>',end),n3=$('<div class="c" style="top:1070px;font-size:66px;font-weight:600;line-height:1.35">sebelum semuanya<br>menjadi kenangan.</div>',end),n4=$('<div class="c" style="top:1370px;font-size:48px;font-weight:700;color:#ffd97a;letter-spacing:0">smartbrainsmk.app</div>',end);
+// how each line is broken on screen: [id, speaker, colour, [[text, time it appears]]]
+const SP={ayah:['AYAH','#ffb98a'],amir:['AMIR','#9fe0e6'],kawan:['KAWAN','#ffd0e0']};
+const SB={'01':['ayah',['Amir! Jom,<br>ayah dah sampai!',1.5]],'02':['kawan',['Eh, tu ayah kau ke?',3.6],['Motosikal klasik betul!',5.05]],'03':['amir',['Ayah, tak boleh ke<br>tunggu jauh sikit?',7.2],['Malulah orang tengok.',9.45]],'04':['ayah',['Cukup lagi duit minyak<br>untuk minggu ni.',14.4]],
+'05':['amir',['Ayah, mana?<br>Amir dah tunggu lama ni.',20]],'06':['ayah',['Maaf, nak. Hari ni<br>ayah tak dapat datang.',23.1]],'07':['amir',['Habis tu, Amir nak<br>balik macam mana?',26.2]],'08':['amir',['Ayah, kenapa dengan<br>tangan ayah?',30.4]],
+'09':['ayah',['Tak ada apa.',32.9],['Tadi terjatuh sikit,<br>masa nak hantar barang.',33.8]],'10':['ayah',['Esok ayah cuba baiki.',36.8],['Tak nak susahkan Amir.',38.3]],'11':['ayah',['Eh, buat apa ni?',41.6]],'12':['amir',['Hari ni, Amir<br>hantar ayah pula.',43.1]],
+'13':['ayah',['Kau dah pandai<br>bawa motor?',45.3]],'14':['amir',['Belum. Tapi Amir<br>boleh tolong tolak.',47.8]],'15':['amir',['Ayah, lepas ni kalau<br>ambil Amir dekat sekolah,',50.7],['jangan tunggu jauh-jauh.',53.25]],'16':['amir',['Amir dah tak malu.',55]],
+'17':['',['Kadang-kadang,<br>kita terlalu sibuk',58.2],['memikirkan apa yang<br>kita tak ada,',60.35],['sampai terlupa menghargai',62.65],['siapa yang<br>sentiasa ada.',64.2]]};
+const say=(t,...ids)=>{for(const i of ids){const l=LN.find(l=>l[0]==i);if(t>=l[1]-.05&&t<=l[2]+.05)return ENV[Math.floor(t*30)]||0}return 0};
+const bl=(t,p=0)=>((t+p)%3.3)<.13?1:0;const bre=(t,p=0)=>Si(t*2.2+p)*2.5;
+// camera: world point (cx,cy) shown at the middle of the picture area
+const cam=(cx,cy,z,g)=>`<g transform="translate(540 800) scale(${z.toFixed(4)}) translate(${f1(-cx)} ${f1(-cy)})">${g}</g>`;
+const rain=(t,n=90)=>{let s='';for(let i=0;i<n;i++){const x=(i*137.5)%1200-40,sp=1900+(i%5)*260,y=((i*331+t*sp)%2150)-150;s+=`<path d="M${f1(x-(y*.08))} ${f1(y)}l-7 84" stroke="#dbe8f2" stroke-width="${2+i%3}" opacity="${.22+(i%4)*.09}"/>`}return s};
+const puff=(x,y,t,t0,n=6)=>{let s='';for(let i=0;i<n;i++){const k=(t*1.6+i/n)%1;s+=`<circle cx="${x-k*150}" cy="${y-k*60+Si(i*9)*14}" r="${10+k*36}" fill="#8f8b88" opacity="${(1-k)*.38}"/>`}return s};
+const phoneIn=c=>`<rect x="-19" y="-58" width="40" height="72" rx="8" fill="#1d2230"/><rect x="-14" y="-52" width="30" height="58" rx="4" fill="${c||'#a7dcff'}"/>`;
+const helmetDad='#2f6f8f',helmetAm='#d9a233';
+const shots=[
+// 1. the gate
+[0,3.5,t=>{const k=out(P(t,0,1.35)),x=lerp(-420,255,k),j=t<1.5?Si(t*70)*4:Si(t*60)*2;const wave=t>1.35;
+ return cam(540,lerp(1000,980,k),lerp(.98,1.04,P(t,0,3.5)),school()+stand('boy2',1010,1290,.92,{look:-.4,smile:.5,bag:1,blink:bl(t,1),bre:bre(t,1)})+stand('kawan',690,1290,.9,{look:.3,smile:.6,blink:bl(t,2),bre:bre(t,2)})+stand('amir',855,1295,.95,{look:t>1.9?-.8:.1,smile:t>2.1?-.35:.7,brow:t>2.1?.5:0,wide:t>2.1,bag:1,blink:bl(t),bre:bre(t)})
+ +puff(x-300,1230,t)+ride(x,1330,.92,{b:{a:k*18,j},driver:rider('ayah',-50,{helmet:helmetDad,look:.5,smile:.95,happy:t>1.5,open:say(t,'01'),hy:j,...(wave?{hands:[[150,-98],[96+Si(t*13)*26,-400]],elb:[1,-1]}:{})})}))}],
+// 2. friends
+[3.5,7.1,t=>cam(lerp(800,820,P(t,3.5,3.6)),860,1.72,school()+stand('boy2',1060,1290,.92,{look:-.7,smile:.9,happy:t>5,bag:1,bre:bre(t,1)})+stand('kawan',640,1290,.92,{look:.7,smile:.85,happy:t>5.6,open:say(t,'02'),tilt:Si(t*3)*3,hands:[[-75,-5],t>4.2?[70,-190]:[75,-5]],elb:[1,1],bre:bre(t,2)})
+ +stand('amir',850,1295,.95,{look:t<4.6?-.9:.55,ly:t>5?.7:.1,smile:-.5,brow:.7,blink:bl(t,.5),blush:t>5?.55:.2,bag:1,hy:t>5?4:0,tilt:t>5?4:0,bre:bre(t)}))],
+// 3. Amir speaks
+[7.1,9.35,t=>cam(430,900,1.3,school()+ride(210,1330,.92,{b:{j:Si(t*60)*1.5},driver:rider('ayah',-50,{helmet:helmetDad,look:.7,smile:lerp(.8,.1,P(t,7.6,1.5)),brow:P(t,8,1)*.6,blink:bl(t),hands:[[150,-98],[120,-60]]})})+stand('amir',lerp(740,690,out(P(t,7.1,.8))),1295,.95,{look:-.7,smile:-.5,brow:-.35,open:say(t,'03'),bag:1,hands:[[-95,lerp(-60,-90,say(t,'03'))],[82,-2]],elb:[1,-1],bre:bre(t)}))],
+// 4. the smile goes
+[9.35,11.5,t=>cam(195,690,lerp(2.25,2.45,P(t,9.35,2.15)),school()+ride(210,1330,.92,{b:{j:Si(t*60)*1},driver:rider('ayah',-50,{helmet:helmetDad,look:lerp(.6,.1,ez(t,10.2,.7)),ly:ez(t,10.2,.7)*.8,smile:lerp(.35,-.3,ez(t,9.5,1)),brow:lerp(.3,.9,ez(t,9.5,1)),blink:bl(t,.35)})}))],
+// 5. from the window at night
+[11.5,14.2,t=>{const wipe_=Si(t*7)*26;return cam(560,lerp(960,930,P(t,11.5,2.7)),lerp(1.16,1.28,P(t,11.5,2.7)),house('night')+at(395,1300,.78,`<g transform="scale(${BS})">${bike({dirty:1})}</g>`)+at(770,1235,.84,person('ayah',{flip:1,feet:[[-60,72],[40,72]],knee:[1,-1],look:-.7,ly:.6,smile:.15,sleepy:.25,blink:bl(t),lean:-14,hands:[[-165,-60+wipe_*.5],[-150+wipe_,-130]],elb:[-1,-1],hold:[0,'<path d="M-30 -14h56l8 30l-60 12z" fill="#b9b4a4"/>'],bre:bre(t)})))
+ // foreground: Amir at his window
+ +`<path d="M0 0H1080V1920H0ZM90 170V1290H990V170Z" fill="#151a2e" fill-rule="evenodd"/><path d="M90 170H990V1290H90Z" fill="none" stroke="#5a4636" stroke-width="30"/><path d="M540 170V1290" stroke="#5a4636" stroke-width="18" opacity=".95"/><path d="M0 130H210Q170 700 60 1330H0ZM1080 130H870Q910 700 1020 1330H1080Z" fill="#6b3f4a"/>`
+ +at(215,1700,1.5,person('casual',{look:.7,ly:t<12.7?.9:-.1,smile:-.1,brow:t>13?.5:0,blink:bl(t,.2),hands:[[70,-96],[84,-88]],elb:[1,-1],hold:[0,phoneIn()],bre:bre(t)}))+`<circle cx="345" cy="1520" r="230" fill="url(#glow)" opacity=".35"/><path d="M-20 1690Q300 1630 1100 1680V1940H-20Z" fill="#39406a"/>`}],
+// 6. coins on the table
+[14.2,17.6,t=>{const bk=t>16.5,k=ez(t,16.6,.6);
+ return cam(540,lerp(880,900,P(t,14.2,3.4)),lerp(1.05,1.12,P(t,14.2,3.4)),`<rect x="-400" y="-200" width="1900" height="1500" fill="#6a5148"/><rect x="-400" y="-200" width="1900" height="1500" fill="url(#glow)" opacity=".25"/><rect x="760" y="420" width="250" height="640" fill="#2a2433"/><rect x="760" y="420" width="250" height="640" fill="none" stroke="#4b372f" stroke-width="20"/>`
+ +at(885,800,.86,person('casual',{look:-.6,smile:-.15,brow:.6,blink:bl(t,1.2),hands:[[-80,-60],[82,-2]],bre:bre(t)}))+`<rect x="1000" y="410" width="60" height="660" fill="#6a5148"/>`
+ +`<rect x="130" y="380" width="230" height="170" rx="8" fill="#e9d9b8"/><rect x="146" y="396" width="198" height="138" fill="#8fb6c4"/><circle cx="210" cy="470" r="26" fill="#c68a60"/><circle cx="278" cy="480" r="21" fill="#d9a077"/><path d="M176 534q34 -52 68 0zM248 534q30 -44 60 0z" fill="#c9713c"/>`
+ +line([[470,-200],[470,250]],6,'#222')+`<path d="M390 300Q470 200 550 300Z" fill="#c9a24b"/><circle cx="470" cy="312" r="24" fill="#fff3c4"/><circle cx="470" cy="330" r="520" fill="url(#glow)" opacity=".8"/>`
+ +at(440,1000,1.12,person('ayah',{look:bk?.5:.15,ly:.8,smile:say(t,'04')>.1?.3:lerp(.1,.55,k),brow:.3,open:say(t,'04'),blink:bl(t,.9),hands:bk?[[lerp(-60,90,k),-20],[lerp(70,200,k),lerp(10,-20,k)]]:[[-70,14],[70+Si(t*6)*10*(t<16.3),12]],elb:[1,-1],bre:bre(t),hold:bk?[0,'<rect x="-34" y="-52" width="76" height="92" rx="6" fill="#4f8fc4" stroke="#2d5f8a" stroke-width="5"/><rect x="-18" y="-34" width="44" height="26" fill="#fff"/>']:0}))
+ +`<rect x="-300" y="1040" width="1700" height="60" fill="#8a5c3c"/><rect x="-300" y="1096" width="1700" height="1100" fill="#5e3e2b"/>`
+ +[[330,0],[372,1],[430,2],[486,3],[530,4]].map(([x,i])=>t>14.2+i*.12?`<ellipse cx="${x}" cy="${1032-(i%2)*8}" rx="21" ry="9" fill="${i%2?'#e3b64a':'#cfd3d6'}" stroke="#8a7434" stroke-width="3"/>`:'').join('')
+ +(t>14.4?`<g transform="rotate(-4 250 1030)"><rect x="196" y="1012" width="112" height="24" rx="3" fill="#6fa8c9"/><rect x="206" y="1004" width="112" height="24" rx="3" fill="#7fbf8f"/></g>`:'')
+ +at(760,1040,1,`<path d="M-90 0Q-100 -170 0 -176T90 0Z" fill="#8a3f3a"/><path d="M-62 -10v-62h124v62z" fill="#a8534c"/><path d="M-34 -172q34 -50 68 0" stroke="#8a3f3a" stroke-width="12" fill="none"/>`))}],
+// 7. rain
+[17.6,20,t=>{return cam(560,980,lerp(.98,1.1,P(t,17.6,2.4)),school(1)+stand('amir',500,1290,.95,{look:t<19?.8:-.1,ly:t>19?.5:0,smile:-.3,brow:.7,bag:1,blink:bl(t),hands:[[-60,-120],[60,-120]],elb:[1,-1],bre:bre(t)}))+`<rect width="1080" height="1920" fill="#1c2c44" opacity=".25"/>`+(t>17.88&&t<18.02?'<rect width="1080" height="1920" fill="#eaf4ff" opacity=".55"/>':'')+rain(t)}],
+// 8. on the phone
+[20,26.1,t=>{const d=t>22.95;return cam(505,790,lerp(2.0,2.3,P(t,20,6.1)),school(1)+stand('amir',500,1290,.95,{look:d?.2:-.5,ly:d?.5:0,smile:d?-.5:-.25,brow:d?.95:.3,open:say(t,'05'),tear:t>24.6?1:0,bag:1,blink:bl(t,.4),hands:[[-75,-2],[98,-286]],elb:[1,1],hold:[0,phoneIn('#3c5670')],bre:bre(t)}))+`<rect width="1080" height="1920" fill="#1c2c44" opacity=".25"/>`+rain(t,70)}],
+// 9. cut off
+[26.1,29.3,t=>{const e=t>28.45;return cam(520,lerp(800,880,ez(t,28.4,.5)),lerp(1.8,1.2,ez(t,28.3,.9)),school(1)+stand('amir',500,1290,.95,{look:e?.1:.3,ly:e?.8:.1,smile:-.65,brow:1,open:say(t,'07'),tear:1+P(t,28,1.2),bag:1,blink:bl(t,.1),hands:e?[[-75,-2],[50,-150]]:[[-75,-2],[98,-286]],elb:[1,e?-1:1],hold:[0,phoneIn(e?'#d8564a':'#3c5670')],bre:bre(t)}))+`<rect width="1080" height="1920" fill="#1c2c44" opacity=".3"/>`+rain(t)}],
+// 10. home
+[29.3,32.75,t=>{const k=out(P(t,29.5,.9));return cam(520,980,lerp(1.05,1.2,P(t,29.3,3.45)),house('dusk')+at(330,1310,.84,`<g transform="scale(${BS})">${bike({dent:1})}</g>`,0,0)+`<rect x="560" y="1190" width="110" height="18" rx="8" fill="#5a3a2a"/><path d="M574 1206l-10 90M656 1206l10 90" stroke="#5a3a2a" stroke-width="12"/>`
+ +at(615,1180,.92,person('ayah',{feet:[[-70,118],[10,122]],knee:[1,1],look:t>30.5?.8:-.3,ly:t>30.5?-.2:.5,smile:t>31?.2:-.2,brow:.6,blink:bl(t),hands:[[-60,-52],[46,-56]],elb:[1,-1],band:1,bre:bre(t)}))+stand('amir',lerp(1180,880,k),1305,.9,{look:-.8,ly:.3,smile:-.55,brow:1,wide:1,open:say(t,'08'),tear:1,bag:1,blink:bl(t,.5),hands:[[-90,-40],[82,-2]],bre:bre(t)}))}],
+// 11. hiding the hand
+[32.75,36.6,t=>{const h=ez(t,32.95,.5);return cam(620,930,lerp(1.85,1.95,P(t,32.75,3.8)),house('dusk')+at(330,1310,.84,`<g transform="scale(${BS})">${bike({dent:1})}</g>`)
+ +at(615,1180,.92,person('ayah',{feet:[[-70,118],[10,122]],knee:[1,1],look:.6,ly:-.1,smile:lerp(-.1,.6,h),brow:.5,open:say(t,'09'),blink:bl(t,.6),hands:[[-60,-52],[lerp(46,-10,h),lerp(-70,-36,h)]],elb:[1,h>.5?1:-1],band:1,front:[1,h<.35?1:0],bre:bre(t)}))+stand('amir',905,1305,.9,{look:-.8,ly:.5,smile:-.5,brow:1,tear:1,bag:1,blink:bl(t,.5),bre:bre(t)}))}],
+// 12. Amir looks at the bike and at his father
+[36.6,40.6,t=>t<38.2?cam(lerp(600,615,P(t,36.6,1.6)),880,2.3,house('dusk')+at(330,1310,.84,`<g transform="scale(${BS})">${bike({dent:1})}</g>`)+at(615,1180,.92,person('ayah',{feet:[[-70,118],[10,122]],knee:[1,1],look:-.7,ly:.5,smile:.35,brow:.6,open:say(t,'10'),hands:[[-60,-52],[-10,-36]],elb:[1,1],band:1,front:[1,0],blink:bl(t,.9),bre:bre(t)})))
+ :cam(895,790,lerp(2.1,2.5,P(t,38.2,2.4)),house('dusk')+stand('amir',905,1305,.9,{look:-.5,ly:.5,smile:-.45,brow:1,tear:1+P(t,38.6,1.9),bag:1,blink:bl(t,.45),bre:bre(t)}))],
+// 13. the morning after
+[40.6,45.2,t=>{const r=Si(t*8)*34,s=t>42.75;return cam(540,970,lerp(1.02,1.16,P(t,40.6,4.6)),house('morning')+stand('ayah',lerp(715,760,out(P(t,40.8,.8))),1215,.9,{look:-.7,ly:.2,smile:lerp(.2,.7,P(t,41.5,1)),wide:t<42.5,brow:t<42.8?.4:0,open:say(t,'11'),band:1,blink:bl(t),hands:[[-82,-4],[70,-70]],elb:[1,-1],bre:bre(t)})
+ +at(480,1330,.9,`<g transform="scale(${BS})">${bike({clean:1,sp:t})}</g>`)+stand('casual',235,1345,.9,{look:s?.7:.5,ly:s?-.1:.6,smile:.6,open:say(t,'12'),blink:bl(t,.8),hands:[[-70,-10],s?[110,-60]:[135+r,-58]],elb:[1,-1],hold:[0,'<path d="M-30 -10h58l10 30l-66 10z" fill="#f6e27a"/>'],bre:bre(t)}))}],
+// 14. jokes
+[45.2,50.5,t=>{const L=t>49.5,a=t<47.6;const lg=L?Math.abs(Si(t*11))*9:0;
+ return cam(a?700:lerp(330,480,ez(t,49.3,.5)),a?790:lerp(860,930,ez(t,49.3,.5)),a?2.1:lerp(2,1.35,ez(t,49.3,.5)),house('morning')+stand('ayah',700,1215,.9,{look:-.6,ly:.2,smile:.85,happy:L||t>46.9&&t<47.6,open:L?.4+lg*.05:say(t,'13'),band:1,tilt:L?-5:Si(t*2)*2,hy:-lg,blink:bl(t),hands:L?[[-30,-90],[70,-70]]:[[-82,-4],[70,-70]],elb:[1,-1],bre:bre(t)})
+ +at(480,1330,.9,`<g transform="scale(${BS})">${bike({clean:1,sp:t})}</g>`)+stand('casual',275,1345,.9,{look:.7,ly:-.2,smile:.9,happy:L,open:L?.35+lg*.05:say(t,'14'),hy:-lg,tilt:L?6:0,blink:bl(t,.8),hands:[[-70,-10],L?[40,-70]:[110,-70-say(t,'14')*40]],elb:[1,-1],bre:bre(t)}))}],
+// 15. the helmet
+[50.5,54.8,t=>{const k=ez(t,50.7,.6);const H=`<g transform="translate(10 -24) scale(.72)"><path d="M-94 20C-104 -86 -56 -126 0 -126S104 -86 94 20Q60 44 54 -20Q0 -46 -54 -20Q-60 44 -94 20Z" fill="${helmetDad}"/><path d="M-62 -98Q-20 -120 30 -112" stroke="#fff" stroke-width="9" opacity=".35" fill="none" stroke-linecap="round"/><path d="M-72 -42Q0 -72 72 -42L64 -94Q0 -122 -64 -94Z" fill="#26324a" opacity=".55"/></g>`;
+ return cam(500,900,lerp(1.5,1.62,P(t,50.5,4.3)),house('morning')+stand('casual',330,1300,.94,{look:.7,ly:-.1,smile:.25,brow:.45,open:say(t,'15'),blink:bl(t,.2),hands:[[lerp(-40,120,k),-96],[lerp(60,165,k),-92]],elb:[1,-1],hold:[0,H],bre:bre(t)})
+ +stand('ayah',705,1300,.96,{look:-.7,ly:.1,smile:.45,brow:.4,band:1,blink:bl(t,.9),hands:[[lerp(-82,-100,ez(t,53.4,.7)),lerp(-4,-90,ez(t,53.4,.7))],[82,-4]],elb:[1,-1],bre:bre(t,1)}))}],
+// 16. not ashamed any more
+[54.8,57.2,t=>t<56.15?cam(330,740,2.5,house('morning')+stand('casual',330,1300,.94,{look:.55,smile:.75,brow:.5,tear:1,open:say(t,'16'),blush:.4,blink:bl(t,.4),bre:bre(t)}))
+ :cam(705,740,lerp(2.4,2.6,P(t,56.15,1)),house('morning')+stand('ayah',705,1300,.96,{look:-.45,smile:.85,brow:.75,tear:1+P(t,56.3,2)*.6,blink:t>56.75&&t<56.9?1:0,bre:bre(t,1)}))],
+// 17. the last light
+[57.2,67.6,t=>{const z=lerp(1.5,.72,io(P(t,58,8.6))),v=(t-57.2)*330,j=Si(t*31)*2.5;
+ let b=`<rect x="-1500" y="-1700" width="4200" height="2900" fill="url(#sunset)"/><circle cx="820" cy="830" r="620" fill="url(#sung)"/><circle cx="820" cy="830" r="118" fill="#fff0b8"/><path d="M-1500 1010Q-900 800 -300 990T700 960T1700 930T2800 1000V1300H-1500Z" fill="#6b5578"/>`;
+ for(let i=0;i<14;i++){const x=((i*330-v*.25)%4620+4620)%4620-1700;b+=palm(x,1120+(i%3)*14,.8+(i%3)*.16,'#4a3b58')}
+ b+=`<rect x="-1500" y="1110" width="4200" height="200" fill="#8d7a45"/>`;for(let i=0;i<60;i++){const x=((i*75-v*.6)%4500+4500)%4500-1700;b+=`<path d="M${f1(x)} 1180q-8 -40 -18 -58M${f1(x)} 1180q0 -44 4 -66M${f1(x)} 1180q10 -36 22 -52" stroke="#c9ab54" stroke-width="6" fill="none"/>`}
+ b+=`<rect x="-1500" y="1236" width="4200" height="1400" fill="#4b3f52"/><rect x="-1500" y="1232" width="4200" height="14" fill="#e0b070" opacity=".6"/>`;for(let i=0;i<16;i++){const x=((i*300-v)%4800+4800)%4800-1800;b+=`<rect x="${f1(x)}" y="1420" width="150" height="14" fill="#f3d9a8" opacity=".45"/>`}
+ const hug=rider('casual',-212,{helmet:helmetAm,look:.35,ly:.1,smile:.9,happy:1,hands:[[150,-92],[162,-84]],elb:[1,1],hx:-4,hy:j*.6,tilt:8,feet:[[44,186],[52,192]]});
+ b+=ride(540,1350,.95,{b:{clean:1,a:v/74,j,light:1},back:'',driver:rider('ayah',-34,{helmet:helmetDad,look:.5,smile:.85,happy:t%5>3.2,hy:j,blink:bl(t),hands:[[146,-98],[154,-92]],band:1})+hug});
+ return cam(540,lerp(960,900,P(t,58,8)),z,b)}]];
+start(t=>{
+ const s=shots.find(s=>t>=s[0]&&t<s[1]);let g='';
+ if(s){g=s[2](t)+'<rect width="1080" height="1920" fill="url(#vig)"/><rect y="1230" width="1080" height="690" fill="url(#foot)"/>';
+  // soft fades between parts of the story, straight cuts inside them
+  for(const c of[11.5,17.6,29.3,40.6,57.2]){const d=Math.abs(t-c);if(d<.28)g+=`<rect width="1080" height="1920" fill="#0b1020" opacity="${1-d/.28}"/>`}
+  const e=ez(t,66.3,.9);if(e>0)g+=`<rect width="1080" height="1920" fill="#1a1740" opacity="${e}"/>`}
+ else g='<rect width="1080" height="1920" fill="#1a1740"/>';
+ if(t>66.3)g+=`<circle cx="540" cy="550" r="620" fill="url(#glow)" opacity="${ez(t,66.5,1.2)*(.5+.05*Si(t*2))}"/>`;
+ V.innerHTML=DEFS+g;
+ // dialogue text
+ let h='';for(const l of LN){const q=SB[l[0]];if(!q||t<l[1]-.03||t>l[2]+.25)continue;let x='';for(const p of q.slice(1))if(t>=p[1]-.03)x=p[0];const w=SP[q[0]];h=(w?`<b style="width:max-content;margin-left:auto;margin-right:auto;color:${w[1]}">${w[0]}</b>`:'')+`<span>${x}</span>`}
+ if(sub.innerHTML!==h)sub.innerHTML=h;sub.style.fontStyle=t>58&&t<66.5?'italic':'';
+ show(ttl,t<3.2);T1.style.opacity=t<2.6?1:1-P(t,2.6,.5);T1.style.transform=`scale(${1+t*.012})`;
+ if(show(end,t>66.5)){[[n0,66.6],[n1,66.95],[n2,68.3],[n3,69.9],[n4,71.6]].forEach(([e,a])=>{const k=out(P(t,a,.9));e.style.opacity=k;e.style.transform=`translateY(${(1-k)*40}px)`})}
+});
+</script></body></html>

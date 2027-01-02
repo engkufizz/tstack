@@ -1,0 +1,173 @@
+{
+ "gap": 0.4,
+ "start": 2.2,
+ "lines": [
+  {
+   "id": "01",
+   "voice": "male",
+   "pitch": -0.7,
+   "speed": 0.98,
+   "style": "happy",
+   "intensity": 0.9,
+   "text": "Amir! Jom, ayah dah sampai!",
+   "at": 1.5
+  },
+  {
+   "id": "02",
+   "voice": "female",
+   "pitch": 0.45,
+   "speed": 1.1,
+   "style": "teasing, sing-song",
+   "intensity": 0.6,
+   "text": "Eh, tu ayah kau ke? Motosikal klasik betul!",
+   "at": 3.6
+  },
+  {
+   "id": "03",
+   "voice": "male",
+   "pitch": 0.5,
+   "speed": 1.06,
+   "style": "slightly annoyed, sighing",
+   "intensity": 0.8,
+   "text": "Ayah, tak boleh ke tunggu jauh sikit? Malulah orang tengok.",
+   "at": 7.2
+  },
+  {
+   "id": "04",
+   "voice": "male",
+   "pitch": -0.7,
+   "speed": 0.98,
+   "text": "Cukup lagi duit minyak untuk minggu ni.",
+   "at": 14.4
+  },
+  {
+   "id": "05",
+   "voice": "male",
+   "pitch": 0.5,
+   "speed": 1.06,
+   "style": "slightly annoyed, sighing",
+   "intensity": 0.7,
+   "text": "Ayah, mana? Amir dah tunggu lama ni.",
+   "at": 20
+  },
+  {
+   "id": "06",
+   "voice": "male",
+   "pitch": -0.7,
+   "speed": 0.98,
+   "style": "exhausted, weak voice",
+   "intensity": 0.7,
+   "fx": "phone",
+   "text": "Maaf, nak. Hari ni ayah tak dapat datang.",
+   "at": 23.1
+  },
+  {
+   "id": "07",
+   "voice": "male",
+   "pitch": 0.5,
+   "speed": 1.06,
+   "style": "upset",
+   "intensity": 0.6,
+   "text": "Habis tu, Amir nak balik macam mana?",
+   "at": 26.2
+  },
+  {
+   "id": "08",
+   "voice": "male",
+   "pitch": 0.5,
+   "speed": 1.06,
+   "style": "very sad, on the verge of tears",
+   "intensity": 0.5,
+   "text": "Ayah, kenapa dengan tangan ayah?",
+   "at": 30.4
+  },
+  {
+   "id": "09",
+   "voice": "male",
+   "pitch": -0.7,
+   "speed": 0.98,
+   "text": "Tak ada apa. Tadi terjatuh sikit, masa nak hantar barang.",
+   "at": 32.9
+  },
+  {
+   "id": "10",
+   "voice": "male",
+   "pitch": -0.7,
+   "speed": 0.98,
+   "text": "Esok ayah cuba baiki. Tak nak susahkan Amir.",
+   "at": 36.8
+  },
+  {
+   "id": "11",
+   "voice": "male",
+   "pitch": -0.7,
+   "speed": 0.98,
+   "style": "happy",
+   "intensity": 0.6,
+   "text": "Eh, buat apa ni?",
+   "at": 41.6
+  },
+  {
+   "id": "12",
+   "voice": "male",
+   "pitch": 0.5,
+   "speed": 1.06,
+   "text": "Hari ni, Amir hantar ayah pula.",
+   "at": 43.1
+  },
+  {
+   "id": "13",
+   "voice": "male",
+   "pitch": -0.7,
+   "speed": 0.98,
+   "style": "happy",
+   "intensity": 0.5,
+   "text": "Kau dah pandai bawa motor?",
+   "at": 45.3,
+   "takes": 6
+  },
+  {
+   "id": "14",
+   "voice": "male",
+   "pitch": 0.5,
+   "speed": 1.06,
+   "style": "happy",
+   "intensity": 0.7,
+   "text": "Belum. Tapi Amir boleh tolong tolak.",
+   "at": 47.8
+  },
+  {
+   "id": "15",
+   "voice": "male",
+   "pitch": 0.5,
+   "speed": 1.06,
+   "text": "Ayah, lepas ni kalau ambil Amir dekat sekolah, jangan tunggu jauh-jauh.",
+   "at": 50.7
+  },
+  {
+   "id": "16",
+   "voice": "male",
+   "pitch": 0.5,
+   "speed": 1.06,
+   "text": "Amir dah tak malu.",
+   "at": 55.0
+  },
+  {
+   "id": "17",
+   "voice": "female",
+   "pitch": -0.35,
+   "speed": 0.97,
+   "text": "Kadang-kadang, kita terlalu sibuk memikirkan apa yang kita tak ada, sampai terlupa menghargai siapa yang sentiasa ada.",
+   "at": 58.2
+  },
+  {
+   "id": "18",
+   "voice": "female",
+   "pitch": -0.35,
+   "speed": 0.97,
+   "say": "Smart Breyn SMK. Belajar menghargai, sebelum semuanya menjadi kenangan.",
+   "text": "SmartBrain SMK. Belajar menghargai, sebelum semuanya menjadi kenangan.",
+   "at": 66.9
+  }
+ ]
+}
